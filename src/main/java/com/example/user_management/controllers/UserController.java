@@ -5,10 +5,7 @@ import com.example.user_management.services.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
 @RequestMapping("users")
@@ -32,5 +29,11 @@ public class UserController {
     public String loadUserManagerPage(Model model) {
         model.addAttribute("users", us.getAllUsers());
         return "UserManager";
+    }
+
+    @GetMapping("/delete/{id}")
+    public String deleteUser(@PathVariable Long id) {
+        us.deleteUser(id);
+        return "redirect:/users";
     }
 }

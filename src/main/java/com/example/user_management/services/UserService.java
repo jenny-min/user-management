@@ -4,6 +4,7 @@ import com.example.user_management.models.User;
 import com.example.user_management.repositories.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 
@@ -16,7 +17,11 @@ public class UserService {
         return ur.findAll();
     }
 
-    public User createUser(User user) {
-        return ur.save(user);
+    public User createUser(User newUser) {
+        return ur.save(newUser);
+    }
+
+    public void deleteUser(Long id) {
+        ur.deleteById(id);
     }
 }
