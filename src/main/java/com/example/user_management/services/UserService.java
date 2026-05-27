@@ -15,4 +15,8 @@ public class UserService {
     public List<User> getAllUsers() {
         return ur.findAll();
     }
+
+    public User createUser(User user) {
+        return ur.save(user);
+    }
 }
