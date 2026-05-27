@@ -25,7 +25,6 @@ public class UserController {
     @PostMapping()
     public String saveUser(@ModelAttribute("user") User user) {
         us.createUser(user);
-        System.out.println("save user" + user);
         return "redirect:/users";
     }
 
