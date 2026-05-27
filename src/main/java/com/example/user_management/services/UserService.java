@@ -4,9 +4,9 @@ import com.example.user_management.models.User;
 import com.example.user_management.repositories.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -23,5 +23,9 @@ public class UserService {
 
     public void deleteUser(Long id) {
         ur.deleteById(id);
+    }
+
+    public Optional<User> getUserById(Long id) {
+        return ur.findById(id);
     }
 }

@@ -29,11 +29,12 @@
         <td th:text="${user.gender}"></td>
         <td th:text="${user.age}"></td>
         <td>
-            <a th:href="@{/users/delete/{id}(id=${user.getId()})}">Xóa</a>
+            <a th:href="'/users/delete/' + ${user.getId()}">Xóa</a>
+            <a th:href="'/users/update/' + ${user.getId()}">Cập nhật</a>
         </td>
     </tr>
     </tbody>
-    <a th:href="@{/users/create}">Tạo mới</a>
 </table>
+<a th:href="@{/users/create}">Tạo mới</a>
 </body>
 </html>
